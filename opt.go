@@ -1,31 +1,27 @@
 package command
 
-// hexdumpCanonicalFlag enables the canonical hex+ASCII display (-C).
+import gloo "github.com/gloo-foo/framework"
+
+// Option is one setting of [Hexdump]. The option is [HexdumpCanonical].
+type Option = gloo.Option[Settings]
+
+// hexdumpCanonicalFlag selects between the two forms of a row (-C).
 type hexdumpCanonicalFlag bool
 
 const (
-	HexdumpCanonical   hexdumpCanonicalFlag = true
+	// HexdumpCanonical shows single bytes and their characters (-C).
+	HexdumpCanonical hexdumpCanonicalFlag = true
+	// HexdumpNoCanonical is the default: show two-byte words.
 	HexdumpNoCanonical hexdumpCanonicalFlag = false
 )
 
-// flags holds the parsed hexdump flag set.
-type flags struct {
-	canonicalEnabled hexdumpCanonicalFlag
-}
+// Settings is what the options of one [Hexdump] call select.
+type Settings struct{ layout layout }
 
-// fold partitions opts: hexdump's own option values are folded into the flag
-// set, and every other argument is passed through unchanged for the framework's
-// positional classifier.
-func fold(opts []any) (flags, []any) {
-	var f flags
-	rest := make([]any, 0, len(opts))
-	for _, o := range opts {
-		switch v := o.(type) {
-		case hexdumpCanonicalFlag:
-			f.canonicalEnabled = v
-		default:
-			rest = append(rest, o)
-		}
+// Configure selects the form of a row.
+func (v hexdumpCanonicalFlag) Configure(Settings) Settings {
+	if v {
+		return Settings{layout: canonical()}
 	}
-	return f, rest
+	return Settings{layout: words()}
 }

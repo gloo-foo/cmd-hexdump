@@ -6,8 +6,11 @@ import (
 	command "github.com/gloo-foo/cmd-hexdump"
 )
 
+// Option is one setting of [Hexdump].
+type Option = command.Option
+
 // Hexdump re-exports the constructor.
-func Hexdump(opts ...any) gloo.Command[[]byte, []byte] { return command.Hexdump(opts...) }
+func Hexdump(options ...Option) gloo.Command[[]byte, []byte] { return command.Hexdump(options...) }
 
 // -C flag: canonical hex+ASCII display
 const Canonical = command.HexdumpCanonical

@@ -24,12 +24,12 @@ func assertLines(t *testing.T, got, want []string) {
 	}
 }
 
-func TestAlias_DefaultRendersSpaceSeparatedHex(t *testing.T) {
+func TestAlias_DefaultRendersWords(t *testing.T) {
 	lines, err := testable.TestLines(hexdump.Hexdump(), input)
 	if err != nil {
 		t.Fatal(err)
 	}
-	assertLines(t, lines, []string{"48 69"})
+	assertLines(t, lines, []string{"0000000 6948 000a                              ", "0000003"})
 }
 
 func TestAlias_CanonicalRendersOffsetHexAndAscii(t *testing.T) {
@@ -39,7 +39,8 @@ func TestAlias_CanonicalRendersOffsetHexAndAscii(t *testing.T) {
 		t.Fatal(err)
 	}
 	assertLines(t, lines, []string{
-		"00000000  48 69                                             |Hi|",
+		"00000000  48 69 0a                                          |Hi.|",
+		"00000003",
 	})
 }
 
@@ -50,5 +51,5 @@ func TestAlias_NoCanonicalMatchesDefault(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	assertLines(t, lines, []string{"48 69"})
+	assertLines(t, lines, []string{"0000000 6948 000a                              ", "0000003"})
 }

@@ -12,14 +12,15 @@ import (
 
 // This example demonstrates reading from a file instead of inline input.
 func ExampleHexdump_fromFile_basic() {
-	// hexdump testdata/binary.txt
+	// hexdump -C testdata/binary.txt
 	data, err := os.ReadFile("testdata/binary.txt")
 	if err != nil {
 		fmt.Printf("read testdata: %v\n", err)
 		return
 	}
-	output, _ := testable.Test(command.Hexdump(), run.Input(data))
+	output, _ := testable.Test(command.Hexdump(command.HexdumpCanonical), run.Input(data))
 	fmt.Print(output)
 	// Output:
-	// 48 65 6c 6c 6f
+	// 00000000  48 65 6c 6c 6f 0a                                 |Hello.|
+	// 00000006
 }
